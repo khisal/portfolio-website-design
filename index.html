@@ -15,12 +15,12 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="ext-resource-dependency" content="assets/pv-1.webp" data-resource-id="proj1">
-<meta name="ext-resource-dependency" content="assets/pv-2.webp" data-resource-id="proj2">
-<meta name="ext-resource-dependency" content="assets/pv-3.webp" data-resource-id="proj3">
-<meta name="ext-resource-dependency" content="assets/pv-4.webp" data-resource-id="proj4">
-<meta name="ext-resource-dependency" content="assets/pv-5.webp" data-resource-id="proj5">
-<meta name="ext-resource-dependency" content="assets/pv-6.webp" data-resource-id="proj6">
+<meta name="ext-resource-dependency" content="assets/art-1.webp" data-resource-id="proj1">
+<meta name="ext-resource-dependency" content="assets/art-2.webp" data-resource-id="proj2">
+<meta name="ext-resource-dependency" content="assets/art-3.webp" data-resource-id="proj3">
+<meta name="ext-resource-dependency" content="assets/art-4.webp" data-resource-id="proj4">
+<meta name="ext-resource-dependency" content="assets/art-5.webp" data-resource-id="proj5">
+<meta name="ext-resource-dependency" content="assets/art-6.webp" data-resource-id="proj6">
 <title>Muhammad Khisal Khalid — Portfolio</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23F3F1E9'/%3E%3Ccircle cx='50' cy='50' r='32' fill='%23F4A621'/%3E%3C/svg%3E">
 <script src="./vendor/react.production.min.js"></script>
@@ -85,41 +85,39 @@
   .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
 
   /* Project cards: artwork over a caption, with a details panel that slides up
-     when the card is pressed. Front and panel share one grid cell, so a card is
-     always tall enough for its text. */
+     over the lower part on hover, tap or keyboard. Front and panel share one
+     grid cell, so a card is always tall enough for its text. */
   .pgrid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
   .pcard { position:relative; display:grid; border-radius:28px; overflow:hidden; background:#14130F; color:#F3F1E9; }
   .pcard-front, .pcard-info { grid-area:1/1; min-width:0; }
-  .pcard-front { display:flex; flex-direction:column; }
-  /* The window crops out the titles and labels drawn into the artwork itself. */
   .pcard-art { position:relative; aspect-ratio:505/473; overflow:hidden; }
-  .pcard-art::after { content:""; position:absolute; inset:auto 0 0; height:16%; background:linear-gradient(to top, #14130F, rgba(20,19,15,0)); }
-  .pcard-art image-slot { transform-origin:50% 45%; transition:transform 0.7s cubic-bezier(0.16,1,0.3,1); }
-  .pcard-cap { padding:12px 78px 26px 24px; }
+  .pcard-art image-slot { transition:transform 0.9s cubic-bezier(0.16,1,0.3,1); }
+  .pcard-cap { padding:4px 24px 26px; }
   .pcard-cap h3 { font-size:clamp(19px,1.6vw,22px); font-weight:700; letter-spacing:-0.01em; line-height:1.15; }
   .pcard-cap p { font-size:13.5px; line-height:1.45; color:rgba(243,241,233,0.72); margin-top:6px; }
-  .pcard-btn { position:absolute; inset:0; z-index:3; display:flex; align-items:flex-end; justify-content:flex-end; padding:22px; border:0; border-radius:28px; background:none; color:#F3F1E9; font:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; }
-  .pcard-btn svg { box-sizing:content-box; padding:13px; border-radius:50%; border:1px solid rgba(243,241,233,0.4); transition:transform 0.45s cubic-bezier(0.16,1,0.3,1), background 0.25s ease, color 0.25s ease, border-color 0.25s ease; }
+  /* The button covers the whole card; the pill is the part you see. */
+  .pcard-btn { position:absolute; inset:0; z-index:3; display:flex; align-items:flex-start; justify-content:flex-end; padding:16px; border:0; border-radius:28px; background:none; color:#121212; font:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  .pcard-pill { display:inline-flex; align-items:center; gap:8px; padding:9px 14px; border-radius:40px; background:#F4A621; font-size:13px; font-weight:700; line-height:1; transition:background 0.25s ease; }
+  .pcard-pill svg { transition:transform 0.45s cubic-bezier(0.16,1,0.3,1); }
+  .pcard-less { display:none; }
   .pcard-btn:focus-visible { outline:3px solid #F4A621; outline-offset:-3px; }
-  .pcard-info { z-index:2; display:flex; flex-direction:column; padding:26px 24px 24px; background:#F4A621; color:#121212; visibility:hidden; transform:translateY(101%); transition:transform 0.55s cubic-bezier(0.16,1,0.3,1), visibility 0s 0.55s; }
+  /* The top margin keeps some artwork, and the pill, clear of the panel. */
+  .pcard-info { z-index:2; align-self:end; margin-top:72px; padding:24px 24px 24px; border-radius:24px 24px 0 0; background:#F4A621; color:#121212; visibility:hidden; transform:translateY(101%); transition:transform 0.55s cubic-bezier(0.16,1,0.3,1), visibility 0s 0.55s; }
   .pcard-org { font-size:12px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; }
-  .pcard-title { font-size:clamp(22px,2vw,27px); font-weight:800; letter-spacing:-0.025em; line-height:1.08; margin-top:12px; }
-  .pcard-info p { font-size:clamp(15px,1.25vw,18px); line-height:1.5; margin:14px 0 22px; }
-  .pcard-tags { display:flex; flex-wrap:wrap; gap:7px; margin-top:auto; padding-right:56px; }
+  .pcard-title { font-size:clamp(21px,1.8vw,25px); font-weight:800; letter-spacing:-0.025em; line-height:1.08; margin-top:10px; }
+  .pcard-info p { font-size:clamp(14.5px,1.1vw,16px); line-height:1.5; margin:11px 0 18px; }
+  .pcard-tags { display:flex; flex-wrap:wrap; gap:7px; }
   .pcard-tags span { padding:5px 12px; border:1px solid rgba(18,18,18,0.5); border-radius:40px; font-size:12.5px; font-weight:600; }
   .pcard[data-open="true"] .pcard-info { visibility:visible; transform:none; transition-delay:0s; }
-  /* Hide the covered front once the panel is up, or it fringes the corners. */
-  .pcard[data-open="true"] { background:#F4A621; transition:background 0s 0.5s; }
-  .pcard[data-open="true"] .pcard-front { visibility:hidden; transition:visibility 0s 0.5s; }
-  .pcard[data-open="true"] .pcard-btn svg { transform:rotate(45deg); background:#121212; color:#F4A621; border-color:#121212; }
-  .pcard[data-open="true"] .pcard-btn:focus-visible { outline-color:#121212; }
-  @media (hover: hover) {
-    .pcard:hover image-slot { transform:scale(1.04); }
-    .pcard[data-open="false"]:hover .pcard-btn svg { background:#F4A621; color:#121212; border-color:#F4A621; }
-  }
+  .pcard[data-open="true"] image-slot { transform:scale(1.05) translateY(-4%); }
+  .pcard[data-open="true"] .pcard-pill { background:#F3F1E9; }
+  .pcard[data-open="true"] .pcard-pill svg { transform:rotate(45deg); }
+  .pcard[data-open="true"] .pcard-more { display:none; }
+  .pcard[data-open="true"] .pcard-less { display:inline; }
+  .pcard[data-open="true"] .pcard-btn:focus-visible { outline-color:#F3F1E9; }
   @media (max-width: 1000px) { .pgrid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
   @media (max-width: 700px) { .pgrid { grid-template-columns:minmax(0,1fr); } }
-  @media (prefers-reduced-motion: reduce) { .pcard, .pcard .pcard-front, .pcard-info, .pcard-btn svg, .pcard-art image-slot { transition:none !important; } }
+  @media (prefers-reduced-motion: reduce) { .pcard-info, .pcard-pill, .pcard-pill svg, .pcard-art image-slot { transition:none !important; } }
 
   /* Small tablets: the one-row header only just fits, so tighten it. */
   @media (min-width: 701px) and (max-width: 900px) {
@@ -355,7 +353,7 @@
       <article data-reveal="" class="pcard" data-open="{{ open.p1 }}">
         <div class="pcard-front">
           <div class="pcard-art">
-            <image-slot id="proj-1" src="assets/pv-1.webp" fit="cover" style="position:absolute; left:0; top:-14.8%; width:100%; height:135.4%;" shape="rect" placeholder="Drone people detection"></image-slot>
+            <image-slot id="proj-1" src="assets/art-1.webp" fit="cover" style="position:absolute; inset:0; width:100%; height:100%;" shape="rect" placeholder="Drone people detection"></image-slot>
           </div>
           <div class="pcard-cap">
             <h3>Drone People Detection</h3>
@@ -363,7 +361,7 @@
           </div>
         </div>
         <button type="button" class="pcard-btn" aria-label="Drone People Detection: project details" aria-expanded="{{ open.p1 }}" aria-controls="proj-1-info" onClick="{{ toggle.p1 }}">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="4" x2="12" y2="20"></line><line x1="4" y1="12" x2="20" y2="12"></line></svg>
+          <span class="pcard-pill"><span class="pcard-more">Details</span><span class="pcard-less">Close</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="3" x2="12" y2="21"></line><line x1="3" y1="12" x2="21" y2="12"></line></svg></span>
         </button>
         <div id="proj-1-info" class="pcard-info">
           <div class="pcard-org">Wargdrones · Oldenburg</div>
@@ -376,7 +374,7 @@
       <article data-reveal="" class="pcard" data-open="{{ open.p2 }}">
         <div class="pcard-front">
           <div class="pcard-art">
-            <image-slot id="proj-2" src="assets/pv-2.webp" fit="cover" style="position:absolute; left:0; top:-19.0%; width:100%; height:135.4%;" shape="rect" placeholder="No-fly zone point clouds"></image-slot>
+            <image-slot id="proj-2" src="assets/art-2.webp" fit="cover" style="position:absolute; inset:0; width:100%; height:100%;" shape="rect" placeholder="No-fly zone point clouds"></image-slot>
           </div>
           <div class="pcard-cap">
             <h3>No-Fly Zone Automation</h3>
@@ -384,7 +382,7 @@
           </div>
         </div>
         <button type="button" class="pcard-btn" aria-label="No-Fly Zone Automation: project details" aria-expanded="{{ open.p2 }}" aria-controls="proj-2-info" onClick="{{ toggle.p2 }}">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="4" x2="12" y2="20"></line><line x1="4" y1="12" x2="20" y2="12"></line></svg>
+          <span class="pcard-pill"><span class="pcard-more">Details</span><span class="pcard-less">Close</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="3" x2="12" y2="21"></line><line x1="3" y1="12" x2="21" y2="12"></line></svg></span>
         </button>
         <div id="proj-2-info" class="pcard-info">
           <div class="pcard-org">Wargdrones · Oldenburg</div>
@@ -397,7 +395,7 @@
       <article data-reveal="" class="pcard" data-open="{{ open.p3 }}">
         <div class="pcard-front">
           <div class="pcard-art">
-            <image-slot id="proj-3" src="assets/pv-3.webp" fit="cover" style="position:absolute; left:0; top:-20.1%; width:100%; height:135.4%;" shape="rect" placeholder="Synthetic RGBD datasets"></image-slot>
+            <image-slot id="proj-3" src="assets/art-3.webp" fit="cover" style="position:absolute; inset:0; width:100%; height:100%;" shape="rect" placeholder="Synthetic RGBD datasets"></image-slot>
           </div>
           <div class="pcard-cap">
             <h3>Synthetic RGBD Datasets</h3>
@@ -405,7 +403,7 @@
           </div>
         </div>
         <button type="button" class="pcard-btn" aria-label="Synthetic RGBD Datasets: project details" aria-expanded="{{ open.p3 }}" aria-controls="proj-3-info" onClick="{{ toggle.p3 }}">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="4" x2="12" y2="20"></line><line x1="4" y1="12" x2="20" y2="12"></line></svg>
+          <span class="pcard-pill"><span class="pcard-more">Details</span><span class="pcard-less">Close</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="3" x2="12" y2="21"></line><line x1="3" y1="12" x2="21" y2="12"></line></svg></span>
         </button>
         <div id="proj-3-info" class="pcard-info">
           <div class="pcard-org">DFKI · Master’s project</div>
@@ -418,7 +416,7 @@
       <article data-reveal="" class="pcard" data-open="{{ open.p4 }}">
         <div class="pcard-front">
           <div class="pcard-art">
-            <image-slot id="proj-4" src="assets/pv-4.webp" fit="cover" style="position:absolute; left:0; top:-19.0%; width:100%; height:135.4%;" shape="rect" placeholder="Precision agriculture"></image-slot>
+            <image-slot id="proj-4" src="assets/art-4.webp" fit="cover" style="position:absolute; inset:0; width:100%; height:100%;" shape="rect" placeholder="Precision agriculture"></image-slot>
           </div>
           <div class="pcard-cap">
             <h3>Precision Agriculture</h3>
@@ -426,7 +424,7 @@
           </div>
         </div>
         <button type="button" class="pcard-btn" aria-label="Precision Agriculture: project details" aria-expanded="{{ open.p4 }}" aria-controls="proj-4-info" onClick="{{ toggle.p4 }}">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="4" x2="12" y2="20"></line><line x1="4" y1="12" x2="20" y2="12"></line></svg>
+          <span class="pcard-pill"><span class="pcard-more">Details</span><span class="pcard-less">Close</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="3" x2="12" y2="21"></line><line x1="3" y1="12" x2="21" y2="12"></line></svg></span>
         </button>
         <div id="proj-4-info" class="pcard-info">
           <div class="pcard-org">LUMS · Lahore</div>
@@ -439,7 +437,7 @@
       <article data-reveal="" class="pcard" data-open="{{ open.p5 }}">
         <div class="pcard-front">
           <div class="pcard-art">
-            <image-slot id="proj-5" src="assets/pv-5.webp" fit="cover" style="position:absolute; left:0; top:-23.3%; width:100%; height:135.4%;" shape="rect" placeholder="Brain–computer interface"></image-slot>
+            <image-slot id="proj-5" src="assets/art-5.webp" fit="cover" style="position:absolute; inset:0; width:100%; height:100%;" shape="rect" placeholder="Brain–computer interface"></image-slot>
           </div>
           <div class="pcard-cap">
             <h3>Brain–Computer Interface</h3>
@@ -447,7 +445,7 @@
           </div>
         </div>
         <button type="button" class="pcard-btn" aria-label="Brain–Computer Interface: project details" aria-expanded="{{ open.p5 }}" aria-controls="proj-5-info" onClick="{{ toggle.p5 }}">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="4" x2="12" y2="20"></line><line x1="4" y1="12" x2="20" y2="12"></line></svg>
+          <span class="pcard-pill"><span class="pcard-more">Details</span><span class="pcard-less">Close</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="3" x2="12" y2="21"></line><line x1="3" y1="12" x2="21" y2="12"></line></svg></span>
         </button>
         <div id="proj-5-info" class="pcard-info">
           <div class="pcard-org">LUMS · Lahore</div>
@@ -460,7 +458,7 @@
       <article data-reveal="" class="pcard" data-open="{{ open.p6 }}">
         <div class="pcard-front">
           <div class="pcard-art">
-            <image-slot id="proj-6" src="assets/pv-6.webp" fit="cover" style="position:absolute; left:0; top:-14.8%; width:100%; height:135.4%;" shape="rect" placeholder="Pick &amp; place robotic arm"></image-slot>
+            <image-slot id="proj-6" src="assets/art-6.webp" fit="cover" style="position:absolute; inset:0; width:100%; height:100%;" shape="rect" placeholder="Pick &amp; place robotic arm"></image-slot>
           </div>
           <div class="pcard-cap">
             <h3>Pick &amp; Place Robotic Arm</h3>
@@ -468,7 +466,7 @@
           </div>
         </div>
         <button type="button" class="pcard-btn" aria-label="Pick &amp; Place Robotic Arm: project details" aria-expanded="{{ open.p6 }}" aria-controls="proj-6-info" onClick="{{ toggle.p6 }}">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="4" x2="12" y2="20"></line><line x1="4" y1="12" x2="20" y2="12"></line></svg>
+          <span class="pcard-pill"><span class="pcard-more">Details</span><span class="pcard-less">Close</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="3" x2="12" y2="21"></line><line x1="3" y1="12" x2="21" y2="12"></line></svg></span>
         </button>
         <div id="proj-6-info" class="pcard-info">
           <div class="pcard-org">Published research</div>
@@ -607,9 +605,33 @@
 class Component extends DCLogic {
   state = { clock: '', openCard: null };
 
-  // One project card open at a time; pressing the open card closes it.
+  // One project card open at a time. Tap, click or Enter toggles a card; a mouse
+  // also opens it on hover and closes it on leaving.
   toggleCard(id) {
+    // Clicking a card that hover has only just opened should not shut it again.
+    if (this.state.openCard === id && Date.now() - (this._hoverOpenedAt || 0) < 600) return;
+    clearTimeout(this._hover);
     this.setState({ openCard: this.state.openCard === id ? null : id });
+  }
+
+  hoverCards() {
+    document.querySelectorAll('.pcard').forEach((el, i) => {
+      const id = 'p' + (i + 1);
+      el.addEventListener('pointerenter', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        clearTimeout(this._hover);
+        this._hover = setTimeout(() => {
+          if (this.state.openCard === id) return;
+          this._hoverOpenedAt = Date.now();
+          this.setState({ openCard: id });
+        }, 120);
+      });
+      el.addEventListener('pointerleave', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        clearTimeout(this._hover);
+        if (this.state.openCard === id) this.setState({ openCard: null });
+      });
+    });
   }
 
   fmtClock() {
@@ -620,11 +642,13 @@ class Component extends DCLogic {
 
   componentDidMount() {
     this.setState({ clock: this.fmtClock() });
+    this.hoverCards();
     this._timer = setInterval(() => this.setState({ clock: this.fmtClock() }), 1000 * 30);
   }
 
   componentWillUnmount() {
     if (this._timer) clearInterval(this._timer);
+    clearTimeout(this._hover);
   }
 
   renderVals() {
