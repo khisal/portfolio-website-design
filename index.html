@@ -84,6 +84,43 @@
   /* Headings for sections whose visible title is a decorative marquee. */
   .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
 
+  /* Project cards: artwork over a caption, with a details panel that slides up
+     when the card is pressed. Front and panel share one grid cell, so a card is
+     always tall enough for its text. */
+  .pgrid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+  .pcard { position:relative; display:grid; border-radius:28px; overflow:hidden; background:#14130F; color:#F3F1E9; }
+  .pcard-front, .pcard-info { grid-area:1/1; min-width:0; }
+  .pcard-front { display:flex; flex-direction:column; }
+  /* The window crops out the titles and labels drawn into the artwork itself. */
+  .pcard-art { position:relative; aspect-ratio:505/473; overflow:hidden; }
+  .pcard-art::after { content:""; position:absolute; inset:auto 0 0; height:16%; background:linear-gradient(to top, #14130F, rgba(20,19,15,0)); }
+  .pcard-art image-slot { transform-origin:50% 45%; transition:transform 0.7s cubic-bezier(0.16,1,0.3,1); }
+  .pcard-cap { padding:12px 78px 26px 24px; }
+  .pcard-cap h3 { font-size:clamp(19px,1.6vw,22px); font-weight:700; letter-spacing:-0.01em; line-height:1.15; }
+  .pcard-cap p { font-size:13.5px; line-height:1.45; color:rgba(243,241,233,0.72); margin-top:6px; }
+  .pcard-btn { position:absolute; inset:0; z-index:3; display:flex; align-items:flex-end; justify-content:flex-end; padding:22px; border:0; border-radius:28px; background:none; color:#F3F1E9; font:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  .pcard-btn svg { box-sizing:content-box; padding:13px; border-radius:50%; border:1px solid rgba(243,241,233,0.4); transition:transform 0.45s cubic-bezier(0.16,1,0.3,1), background 0.25s ease, color 0.25s ease, border-color 0.25s ease; }
+  .pcard-btn:focus-visible { outline:3px solid #F4A621; outline-offset:-3px; }
+  .pcard-info { z-index:2; display:flex; flex-direction:column; padding:26px 24px 24px; background:#F4A621; color:#121212; visibility:hidden; transform:translateY(101%); transition:transform 0.55s cubic-bezier(0.16,1,0.3,1), visibility 0s 0.55s; }
+  .pcard-org { font-size:12px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; }
+  .pcard-title { font-size:clamp(22px,2vw,27px); font-weight:800; letter-spacing:-0.025em; line-height:1.08; margin-top:12px; }
+  .pcard-info p { font-size:clamp(15px,1.25vw,18px); line-height:1.5; margin:14px 0 22px; }
+  .pcard-tags { display:flex; flex-wrap:wrap; gap:7px; margin-top:auto; padding-right:56px; }
+  .pcard-tags span { padding:5px 12px; border:1px solid rgba(18,18,18,0.5); border-radius:40px; font-size:12.5px; font-weight:600; }
+  .pcard[data-open="true"] .pcard-info { visibility:visible; transform:none; transition-delay:0s; }
+  /* Hide the covered front once the panel is up, or it fringes the corners. */
+  .pcard[data-open="true"] { background:#F4A621; transition:background 0s 0.5s; }
+  .pcard[data-open="true"] .pcard-front { visibility:hidden; transition:visibility 0s 0.5s; }
+  .pcard[data-open="true"] .pcard-btn svg { transform:rotate(45deg); background:#121212; color:#F4A621; border-color:#121212; }
+  .pcard[data-open="true"] .pcard-btn:focus-visible { outline-color:#121212; }
+  @media (hover: hover) {
+    .pcard:hover image-slot { transform:scale(1.04); }
+    .pcard[data-open="false"]:hover .pcard-btn svg { background:#F4A621; color:#121212; border-color:#F4A621; }
+  }
+  @media (max-width: 1000px) { .pgrid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width: 700px) { .pgrid { grid-template-columns:minmax(0,1fr); } }
+  @media (prefers-reduced-motion: reduce) { .pcard, .pcard .pcard-front, .pcard-info, .pcard-btn svg, .pcard-art image-slot { transition:none !important; } }
+
   /* Small tablets: the one-row header only just fits, so tighten it. */
   @media (min-width: 701px) and (max-width: 900px) {
     header { padding-left: 28px !important; padding-right: 28px !important; }
@@ -314,62 +351,132 @@
       <span style="font-size:14px; color:#686863; max-width:300px;">Selected research &amp; engineering — from drone AI to brain–computer interfaces.</span>
     </div>
 
-    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:16px;">
-
-      <div data-reveal="" style="position:relative; width:100%; aspect-ratio:4/5; border-radius:28px; overflow:hidden;" style-hover="--tScale:1.03;">
-        <image-slot id="proj-1" src="assets/pv-1.webp" fit="cover" style="position:absolute; inset:0; width:100%; height:100%; transform:scale(var(--tScale,1)); transition:transform 0.7s cubic-bezier(0.16,1,0.3,1);" shape="rect" placeholder="Drone people detection"></image-slot>
-        <div style="position:absolute; inset:0; pointer-events:none; background:linear-gradient(to top, rgba(8,8,8,0.9) 0%, rgba(8,8,8,0.45) 22%, rgba(8,8,8,0) 42%);"></div>
-        <div style="position:absolute; left:22px; right:22px; bottom:20px; pointer-events:none;">
-          <div style="font-size:clamp(17px,1.5vw,21px); font-weight:700; letter-spacing:-0.01em; color:#F3F1E9; line-height:1.1;">Drone People Detection</div>
-          <div style="font-size:12.5px; color:rgba(243,241,233,0.7); margin-top:5px;">Wargdrones · RGB + thermal on Jetson</div>
+    <div class="pgrid">
+      <article data-reveal="" class="pcard" data-open="{{ open.p1 }}">
+        <div class="pcard-front">
+          <div class="pcard-art">
+            <image-slot id="proj-1" src="assets/pv-1.webp" fit="cover" style="position:absolute; left:0; top:-14.8%; width:100%; height:135.4%;" shape="rect" placeholder="Drone people detection"></image-slot>
+          </div>
+          <div class="pcard-cap">
+            <h3>Drone People Detection</h3>
+            <p>Wargdrones · RGB + thermal on Jetson</p>
+          </div>
         </div>
-      </div>
-
-      <div data-reveal="" style="position:relative; width:100%; aspect-ratio:4/5; border-radius:28px; overflow:hidden;" style-hover="--tScale:1.03;">
-        <image-slot id="proj-2" src="assets/pv-2.webp" fit="cover" style="position:absolute; inset:0; width:100%; height:100%; transform:scale(var(--tScale,1)); transition:transform 0.7s cubic-bezier(0.16,1,0.3,1);" shape="rect" placeholder="No-fly zone point clouds"></image-slot>
-        <div style="position:absolute; inset:0; pointer-events:none; background:linear-gradient(to top, rgba(8,8,8,0.9) 0%, rgba(8,8,8,0.45) 22%, rgba(8,8,8,0) 42%);"></div>
-        <div style="position:absolute; left:22px; right:22px; bottom:20px; pointer-events:none;">
-          <div style="font-size:clamp(17px,1.5vw,21px); font-weight:700; letter-spacing:-0.01em; color:#F3F1E9; line-height:1.1;">No-Fly Zone Automation</div>
-          <div style="font-size:12.5px; color:rgba(243,241,233,0.7); margin-top:5px;">Drone imagery → point clouds → restricted airspace</div>
+        <button type="button" class="pcard-btn" aria-label="Drone People Detection: project details" aria-expanded="{{ open.p1 }}" aria-controls="proj-1-info" onClick="{{ toggle.p1 }}">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="4" x2="12" y2="20"></line><line x1="4" y1="12" x2="20" y2="12"></line></svg>
+        </button>
+        <div id="proj-1-info" class="pcard-info">
+          <div class="pcard-org">Wargdrones · Oldenburg</div>
+          <div class="pcard-title">Drone People Detection</div>
+          <p>I was responsible for the people detection pipeline: machine learning models that detect people in drone footage, working with RGB and thermal images and built for Nvidia Jetson.</p>
+          <div class="pcard-tags"><span>RGB + Thermal</span><span>Object Detection</span><span>Nvidia Jetson</span></div>
         </div>
-      </div>
+      </article>
 
-      <div data-reveal="" style="position:relative; width:100%; aspect-ratio:4/5; border-radius:28px; overflow:hidden;" style-hover="--tScale:1.03;">
-        <image-slot id="proj-3" src="assets/pv-3.webp" fit="cover" style="position:absolute; inset:0; width:100%; height:100%; transform:scale(var(--tScale,1)); transition:transform 0.7s cubic-bezier(0.16,1,0.3,1);" shape="rect" placeholder="Synthetic RGBD datasets"></image-slot>
-        <div style="position:absolute; inset:0; pointer-events:none; background:linear-gradient(to top, rgba(8,8,8,0.9) 0%, rgba(8,8,8,0.45) 22%, rgba(8,8,8,0) 42%);"></div>
-        <div style="position:absolute; left:22px; right:22px; bottom:20px; pointer-events:none;">
-          <div style="font-size:clamp(17px,1.5vw,21px); font-weight:700; letter-spacing:-0.01em; color:#F3F1E9; line-height:1.1;">Synthetic RGBD Datasets</div>
-          <div style="font-size:12.5px; color:rgba(243,241,233,0.7); margin-top:5px;">DFKI · domain randomization · TF Object Detection</div>
+      <article data-reveal="" class="pcard" data-open="{{ open.p2 }}">
+        <div class="pcard-front">
+          <div class="pcard-art">
+            <image-slot id="proj-2" src="assets/pv-2.webp" fit="cover" style="position:absolute; left:0; top:-19.0%; width:100%; height:135.4%;" shape="rect" placeholder="No-fly zone point clouds"></image-slot>
+          </div>
+          <div class="pcard-cap">
+            <h3>No-Fly Zone Automation</h3>
+            <p>Drone imagery → point clouds → restricted airspace</p>
+          </div>
         </div>
-      </div>
-
-      <div data-reveal="" style="position:relative; width:100%; aspect-ratio:4/5; border-radius:28px; overflow:hidden;" style-hover="--tScale:1.03;">
-        <image-slot id="proj-4" src="assets/pv-4.webp" fit="cover" style="position:absolute; inset:0; width:100%; height:100%; transform:scale(var(--tScale,1)); transition:transform 0.7s cubic-bezier(0.16,1,0.3,1);" shape="rect" placeholder="Precision agriculture"></image-slot>
-        <div style="position:absolute; inset:0; pointer-events:none; background:linear-gradient(to top, rgba(8,8,8,0.9) 0%, rgba(8,8,8,0.45) 22%, rgba(8,8,8,0) 42%);"></div>
-        <div style="position:absolute; left:22px; right:22px; bottom:20px; pointer-events:none;">
-          <div style="font-size:clamp(17px,1.5vw,21px); font-weight:700; letter-spacing:-0.01em; color:#F3F1E9; line-height:1.1;">Precision Agriculture</div>
-          <div style="font-size:12.5px; color:rgba(243,241,233,0.7); margin-top:5px;">LUMS · NDVI, biomass &amp; tree counting in MATLAB</div>
+        <button type="button" class="pcard-btn" aria-label="No-Fly Zone Automation: project details" aria-expanded="{{ open.p2 }}" aria-controls="proj-2-info" onClick="{{ toggle.p2 }}">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="4" x2="12" y2="20"></line><line x1="4" y1="12" x2="20" y2="12"></line></svg>
+        </button>
+        <div id="proj-2-info" class="pcard-info">
+          <div class="pcard-org">Wargdrones · Oldenburg</div>
+          <div class="pcard-title">No-Fly Zone Automation</div>
+          <p>I used drone imagery to generate point clouds, then used those point clouds to set no-fly zones programmatically.</p>
+          <div class="pcard-tags"><span>Point Clouds</span><span>3D Vision</span><span>Drone Imagery</span></div>
         </div>
-      </div>
+      </article>
 
-      <div data-reveal="" style="position:relative; width:100%; aspect-ratio:4/5; border-radius:28px; overflow:hidden;" style-hover="--tScale:1.03;">
-        <image-slot id="proj-5" src="assets/pv-5.webp" fit="cover" style="position:absolute; inset:0; width:100%; height:100%; transform:scale(var(--tScale,1)); transition:transform 0.7s cubic-bezier(0.16,1,0.3,1);" shape="rect" placeholder="Brain–computer interface"></image-slot>
-        <div style="position:absolute; inset:0; pointer-events:none; background:linear-gradient(to top, rgba(8,8,8,0.9) 0%, rgba(8,8,8,0.45) 22%, rgba(8,8,8,0) 42%);"></div>
-        <div style="position:absolute; left:22px; right:22px; bottom:20px; pointer-events:none;">
-          <div style="font-size:clamp(17px,1.5vw,21px); font-weight:700; letter-spacing:-0.01em; color:#F3F1E9; line-height:1.1;">Brain–Computer Interface</div>
-          <div style="font-size:12.5px; color:rgba(243,241,233,0.7); margin-top:5px;">EEG → RC car &amp; 5-axis robotic arm control</div>
+      <article data-reveal="" class="pcard" data-open="{{ open.p3 }}">
+        <div class="pcard-front">
+          <div class="pcard-art">
+            <image-slot id="proj-3" src="assets/pv-3.webp" fit="cover" style="position:absolute; left:0; top:-20.1%; width:100%; height:135.4%;" shape="rect" placeholder="Synthetic RGBD datasets"></image-slot>
+          </div>
+          <div class="pcard-cap">
+            <h3>Synthetic RGBD Datasets</h3>
+            <p>DFKI · domain randomization · TF Object Detection</p>
+          </div>
         </div>
-      </div>
-
-      <div data-reveal="" style="position:relative; width:100%; aspect-ratio:4/5; border-radius:28px; overflow:hidden;" style-hover="--tScale:1.03;">
-        <image-slot id="proj-6" src="assets/pv-6.webp" fit="cover" style="position:absolute; inset:0; width:100%; height:100%; transform:scale(var(--tScale,1)); transition:transform 0.7s cubic-bezier(0.16,1,0.3,1); --slot-bg:#F4A621;" shape="rect" placeholder="Pick &amp; place robotic arm"></image-slot>
-        <div style="position:absolute; inset:0; pointer-events:none; background:linear-gradient(to top, rgba(8,8,8,0.9) 0%, rgba(8,8,8,0.45) 22%, rgba(8,8,8,0) 42%);"></div>
-        <div style="position:absolute; left:22px; right:22px; bottom:20px; pointer-events:none;">
-          <div style="font-size:clamp(17px,1.5vw,21px); font-weight:700; letter-spacing:-0.01em; color:#F3F1E9; line-height:1.1;">Pick &amp; Place Robotic Arm</div>
-          <div style="font-size:12.5px; color:rgba(243,241,233,0.7); margin-top:5px;">Published research · color-sensor object sorting</div>
+        <button type="button" class="pcard-btn" aria-label="Synthetic RGBD Datasets: project details" aria-expanded="{{ open.p3 }}" aria-controls="proj-3-info" onClick="{{ toggle.p3 }}">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="4" x2="12" y2="20"></line><line x1="4" y1="12" x2="20" y2="12"></line></svg>
+        </button>
+        <div id="proj-3-info" class="pcard-info">
+          <div class="pcard-org">DFKI · Master’s project</div>
+          <div class="pcard-title">Synthetic RGBD Datasets</div>
+          <p>I generated synthetic RGBD datasets using domain randomization, trained object detectors on them in TensorFlow, and studied how accurate the results were.</p>
+          <div class="pcard-tags"><span>Domain Randomization</span><span>TensorFlow</span><span>RGBD</span></div>
         </div>
-      </div>
+      </article>
 
+      <article data-reveal="" class="pcard" data-open="{{ open.p4 }}">
+        <div class="pcard-front">
+          <div class="pcard-art">
+            <image-slot id="proj-4" src="assets/pv-4.webp" fit="cover" style="position:absolute; left:0; top:-19.0%; width:100%; height:135.4%;" shape="rect" placeholder="Precision agriculture"></image-slot>
+          </div>
+          <div class="pcard-cap">
+            <h3>Precision Agriculture</h3>
+            <p>LUMS · NDVI, biomass &amp; tree counting in MATLAB</p>
+          </div>
+        </div>
+        <button type="button" class="pcard-btn" aria-label="Precision Agriculture: project details" aria-expanded="{{ open.p4 }}" aria-controls="proj-4-info" onClick="{{ toggle.p4 }}">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="4" x2="12" y2="20"></line><line x1="4" y1="12" x2="20" y2="12"></line></svg>
+        </button>
+        <div id="proj-4-info" class="pcard-info">
+          <div class="pcard-org">LUMS · Lahore</div>
+          <div class="pcard-title">Precision Agriculture</div>
+          <p>I built MATLAB tools that read greenness, biomass and NDVI from plant images, and algorithms that detect and count trees in satellite and drone images.</p>
+          <div class="pcard-tags"><span>MATLAB</span><span>Image Processing</span><span>NDVI</span></div>
+        </div>
+      </article>
+
+      <article data-reveal="" class="pcard" data-open="{{ open.p5 }}">
+        <div class="pcard-front">
+          <div class="pcard-art">
+            <image-slot id="proj-5" src="assets/pv-5.webp" fit="cover" style="position:absolute; left:0; top:-23.3%; width:100%; height:135.4%;" shape="rect" placeholder="Brain–computer interface"></image-slot>
+          </div>
+          <div class="pcard-cap">
+            <h3>Brain–Computer Interface</h3>
+            <p>EEG → RC car &amp; 5-axis robotic arm control</p>
+          </div>
+        </div>
+        <button type="button" class="pcard-btn" aria-label="Brain–Computer Interface: project details" aria-expanded="{{ open.p5 }}" aria-controls="proj-5-info" onClick="{{ toggle.p5 }}">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="4" x2="12" y2="20"></line><line x1="4" y1="12" x2="20" y2="12"></line></svg>
+        </button>
+        <div id="proj-5-info" class="pcard-info">
+          <div class="pcard-org">LUMS · Lahore</div>
+          <div class="pcard-title">Brain–Computer Interface</div>
+          <p>I gave technical support on detecting brainwaves and using them to control an RC car and a 5-axis robotic arm.</p>
+          <div class="pcard-tags"><span>EEG</span><span>OpenVibe</span><span>Arduino</span></div>
+        </div>
+      </article>
+
+      <article data-reveal="" class="pcard" data-open="{{ open.p6 }}">
+        <div class="pcard-front">
+          <div class="pcard-art">
+            <image-slot id="proj-6" src="assets/pv-6.webp" fit="cover" style="position:absolute; left:0; top:-14.8%; width:100%; height:135.4%;" shape="rect" placeholder="Pick &amp; place robotic arm"></image-slot>
+          </div>
+          <div class="pcard-cap">
+            <h3>Pick &amp; Place Robotic Arm</h3>
+            <p>Published research · color-sensor object sorting</p>
+          </div>
+        </div>
+        <button type="button" class="pcard-btn" aria-label="Pick &amp; Place Robotic Arm: project details" aria-expanded="{{ open.p6 }}" aria-controls="proj-6-info" onClick="{{ toggle.p6 }}">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="4" x2="12" y2="20"></line><line x1="4" y1="12" x2="20" y2="12"></line></svg>
+        </button>
+        <div id="proj-6-info" class="pcard-info">
+          <div class="pcard-org">Published research</div>
+          <div class="pcard-title">Pick &amp; Place Robotic Arm</div>
+          <p>A multi-axis robotic arm that picks up objects and sorts them using a color sensor. Published as “Pick and Place Multi-Axis Arm for Object Sorting Based on Color Sensor”.</p>
+          <div class="pcard-tags"><span>Robotics</span><span>Color Sensor</span><span>Publication</span></div>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -498,7 +605,12 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:2400}}">
 class Component extends DCLogic {
-  state = { clock: '' };
+  state = { clock: '', openCard: null };
+
+  // One project card open at a time; pressing the open card closes it.
+  toggleCard(id) {
+    this.setState({ openCard: this.state.openCard === id ? null : id });
+  }
 
   fmtClock() {
     try {
@@ -516,9 +628,12 @@ class Component extends DCLogic {
   }
 
   renderVals() {
+    const cards = ['p1', 'p2', 'p3', 'p4', 'p5', 'p6'];
     return {
       clock: this.state.clock,
       year: new Date().getFullYear(),
+      open: Object.fromEntries(cards.map((id) => [id, this.state.openCard === id])),
+      toggle: Object.fromEntries(cards.map((id) => [id, () => this.toggleCard(id)])),
       jobs: [
         { num: '01', role: 'Development Engineer', company: 'marinom GmbH', place: 'Bremen, Germany', period: 'Oct 2023 — Present' },
         { num: '02', role: 'ML & Computer Vision Engineer', company: 'Wargdrones', place: 'Oldenburg, Germany', period: 'Mar 2021 — Aug 2023' },
